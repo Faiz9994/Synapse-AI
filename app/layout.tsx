@@ -2,8 +2,8 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Next.js Premium Startup Boilerplate",
-  description: "Created using the ultimate interactive Next.js stack generator CLI.",
+  title: "Notebook AI",
+  description: "An AI-powered notebook for capturing and developing your ideas.",
 };
 
 export default function RootLayout({
