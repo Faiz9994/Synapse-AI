@@ -97,6 +97,7 @@ export function CreateNotebookDialog({ open, onOpenChange }: { open: boolean; on
       setCustomCoverKey(null);
       setCustomCoverUrl(null);
       setTemplate("Blank");
+      router.push(`/notebooks/${result.notebook.id}`);
       router.refresh();
     } catch (createError) {
       setError(createError instanceof Error ? createError.message : "Could not create the notebook.");

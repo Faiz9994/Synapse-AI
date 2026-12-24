@@ -155,18 +155,18 @@ export function NotebookShelf({ name, email, notebooks }: { name: string; email:
           ) : (
             <div className="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filteredNotebooks.map((notebook) => (
-                <article key={notebook.id} className="relative overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
+                <article key={notebook.id} onClick={() => router.push(`/notebooks/${notebook.id}`)} className="relative cursor-pointer overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
                   <NotebookCover notebook={notebook} />
                   <DropdownMenu>
-                    <DropdownMenuTrigger className="absolute right-3 top-3 grid size-8 place-items-center rounded-full bg-white/90 text-zinc-700 shadow-sm outline-none backdrop-blur">
+                    <DropdownMenuTrigger onClick={(event) => event.stopPropagation()} className="absolute right-3 top-3 grid size-8 place-items-center rounded-full bg-white/90 text-zinc-700 shadow-sm outline-none backdrop-blur">
                       <MoreVertical className="size-4" />
                       <span className="sr-only">Notebook options</span>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" sideOffset={6} className="w-44 rounded-xl bg-white p-1.5">
-                      <DropdownMenuItem onClick={() => { setRenameValue(notebook.name); setRenameNotebook(notebook); setActionError(""); }} className="gap-2 rounded-lg px-2.5 py-2">
+                      <DropdownMenuItem onClick={(event) => { event.stopPropagation(); setRenameValue(notebook.name); setRenameNotebook(notebook); setActionError(""); }} className="gap-2 rounded-lg px-2.5 py-2">
                         <Pencil />Rename
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => { setDeleteNotebook(notebook); setActionError(""); }} className="gap-2 rounded-lg px-2.5 py-2 text-red-600">
+                      <DropdownMenuItem onClick={(event) => { event.stopPropagation(); setDeleteNotebook(notebook); setActionError(""); }} className="gap-2 rounded-lg px-2.5 py-2 text-red-600">
                         <Trash2 />Delete
                       </DropdownMenuItem>
                     </DropdownMenuContent>
