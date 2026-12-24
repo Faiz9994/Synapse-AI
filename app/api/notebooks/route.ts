@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { notebooks, users } from "@/db/schema";
+import { notebookPages, notebooks, users } from "@/db/schema";
 import { getSessionToken } from "@/lib/auth-cookie";
 import { getCloudHikeSession } from "@/lib/cloudhike-auth";
 
@@ -37,6 +37,7 @@ export async function POST(request: Request) {
     coverKey,
     coverUrl,
   }).returning();
+  await db.insert(notebookPages).values({ notebookId: notebook.id, position: 0, template });
 
   return NextResponse.json({ notebook }, { status: 201 });
 }

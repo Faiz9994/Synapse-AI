@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { notebooks, users } from "@/db/schema";
+import { notebookPages, notebooks, pageElements, users } from "@/db/schema";
 import { getSessionToken } from "@/lib/auth-cookie";
 import { getCloudHikeSession } from "@/lib/cloudhike-auth";
 import { NotebookWorkspace } from "@/components/notebook-workspace";
@@ -22,5 +22,25 @@ export default async function NotebookPage({ params }: { params: Promise<{ id: s
     : [];
   if (!user || !notebook || notebook.userId !== user.id) redirect("/dashboard");
 
-  return <NotebookWorkspace notebookId={notebook.id} notebookName={notebook.name} template={notebook.template} />;
+  const pages = await db.select().from(notebookPages).where(eq(notebookPages.notebookId, notebook.id)).orderBy(notebookPages.position);
+  const initialPages = [];
+  for (const page of pages.length ? pages : []) {
+    const elements = await db.select().from(pageElements).where(eq(pageElements.pageId, page.id)).orderBy(pageElements.zIndex);
+    initialPages.push({
+      id: page.id,
+      template: page.template,
+      elements: elements.map((element) => ({
+        id: String(element.id),
+        type: element.type,
+        x: element.positionX,
+        y: element.positionY,
+        width: element.width,
+        height: element.height,
+        data: (element.data && typeof element.data === "object" ? element.data : {}) as Record<string, unknown>,
+      })),
+    });
+  }
+  if (!initialPages.length) initialPages.push({ id: 0, template: notebook.template, elements: [] });
+
+  return <NotebookWorkspace notebookId={notebook.id} notebookName={notebook.name} template={notebook.template} initialPages={initialPages} />;
 }
