@@ -10,7 +10,7 @@ const lora = Lora({ subsets: ["latin"], variable: "--font-lora", display: "swap"
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Notebook AI",
+  title: "SYNAPSE AI",
   description: "An AI-powered notebook for capturing and developing your ideas.",
 };
 
