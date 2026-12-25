@@ -5,23 +5,28 @@ import { notebookPages, notebooks, pageElements, users } from "@/db/schema";
 import { getSessionToken } from "@/lib/auth-cookie";
 import { getCloudHikeSession } from "@/lib/cloudhike-auth";
 
-async function ownedNotebook(id: number) {
+async function resolveAccess(id: number): Promise<{ notebook: typeof notebooks.$inferSelect; canEdit: true } | null> {
+  const [notebook] = await db.select().from(notebooks).where(eq(notebooks.id, id)).limit(1);
+  if (!notebook) return null;
+
   const token = await getSessionToken();
   if (!token) return null;
   const session = await getCloudHikeSession(token);
   const authUser = session?.user ?? session?.session?.user;
   if (!authUser?.email) return null;
-  const [user] = await db.select().from(users).where(eq(users.email, String(authUser.email).toLowerCase())).limit(1);
+
+  const email = String(authUser.email).toLowerCase();
+  const [user] = await db.select().from(users).where(eq(users.email, email)).limit(1);
   if (!user) return null;
-  const [notebook] = await db.select().from(notebooks).where(eq(notebooks.id, id)).limit(1);
-  if (!notebook || notebook.userId !== user.id) return null;
-  return { notebook, user };
+
+  if (notebook.userId !== user.id) return null;
+  return { notebook, canEdit: true };
 }
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id: idParam } = await params;
   const id = Number(idParam);
-  if (!await ownedNotebook(id)) return NextResponse.json({ message: "Notebook not found." }, { status: 404 });
+  if (!await resolveAccess(id)) return NextResponse.json({ message: "Notebook not found." }, { status: 404 });
   const pages = await db.select().from(notebookPages).where(eq(notebookPages.notebookId, id)).orderBy(asc(notebookPages.position));
   const result = [];
   for (const page of pages) {
@@ -34,7 +39,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id: idParam } = await params;
   const id = Number(idParam);
-  if (!await ownedNotebook(id)) return NextResponse.json({ message: "Notebook not found." }, { status: 404 });
+  const access = await resolveAccess(id);
+  if (!access) return NextResponse.json({ message: "Notebook not found." }, { status: 404 });
+  if (!access.canEdit) return NextResponse.json({ message: "This notebook is read-only." }, { status: 403 });
+
   const body = await request.json();
   if (!Array.isArray(body.pages)) return NextResponse.json({ message: "Invalid page data." }, { status: 400 });
 

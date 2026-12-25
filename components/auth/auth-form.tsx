@@ -16,11 +16,13 @@ type AuthFormProps = {
 export function AuthForm({ mode, authUrl, appUrl }: AuthFormProps) {
   const router = useRouter();
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    setNotice("");
     setLoading(true);
     const form = new FormData(event.currentTarget);
     const payload = {
@@ -35,19 +37,29 @@ export function AuthForm({ mode, authUrl, appUrl }: AuthFormProps) {
       return;
     }
 
-    const response = await fetch(`/api/auth/${mode}`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const result = await response.json().catch(() => ({ message: "Something went wrong." }));
-    if (!response.ok) {
-      setError(result.message ?? "Unable to continue.");
+    try {
+      const response = await fetch(`/api/auth/${mode}`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json().catch(() => ({ message: "Something went wrong." }));
+      if (!response.ok) {
+        setError(result.message ?? "Unable to continue.");
+        setLoading(false);
+        return;
+      }
+      if (result.requiresEmailVerification) {
+        setNotice(result.message ?? "Check your email to verify your account before signing in.");
+        setLoading(false);
+        return;
+      }
+      router.replace("/dashboard");
+      router.refresh();
+    } catch {
+      setError("Could not reach the sign-in service. Please try again.");
       setLoading(false);
-      return;
     }
-    router.push("/dashboard");
-    router.refresh();
   }
 
   function googleSignIn() {
@@ -121,6 +133,7 @@ export function AuthForm({ mode, authUrl, appUrl }: AuthFormProps) {
                 <Input id="password" name="password" type="password" autoComplete={isSignUp ? "new-password" : "current-password"} required minLength={8} placeholder="At least 8 characters" className="h-11 rounded-xl bg-white" />
               </div>
               {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+              {notice && <p role="status" className="rounded-lg bg-lime-50 px-3 py-2 text-sm text-zinc-800">{notice}</p>}
               <Button type="submit" disabled={loading} className="h-11 w-full rounded-xl bg-zinc-950 text-sm font-semibold text-white hover:bg-zinc-800">
                 {loading ? "Please wait…" : isSignUp ? "Create account" : "Sign in"}
               </Button>

@@ -3,8 +3,11 @@ import { db } from "@/db";
 import { users } from "@/db/schema";
 import { authHeaders, authUrl } from "@/lib/cloudhike-auth";
 import { sessionCookieName } from "@/lib/auth-cookie";
+import { checkRateLimit, rateLimitResponse, requestRateKey } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  const limit = checkRateLimit(requestRateKey(request, "auth:sign-up"), 4, 60 * 60_000);
+  if (!limit.allowed) return rateLimitResponse(limit.retryAfterSeconds);
   try {
     const body = await request.json();
     const name = String(body.name ?? "").trim();
@@ -26,7 +29,22 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: result.message ?? "Registration failed." }, { status: response.status });
     }
 
-    const authUser = result.user;
+    const authResult = result.data ?? result;
+    const authUser = authResult.user;
+    if (!authUser?.id || !authUser?.email) {
+      return NextResponse.json({ message: "The auth service did not return a valid account." }, { status: 502 });
+    }
+
+    // Some auth configurations create the account but withhold a session until
+    // the user verifies their email. Do not claim sign-in succeeded or set an
+    // invalid cookie in that case.
+    if (!authResult.token) {
+      return NextResponse.json({
+        requiresEmailVerification: true,
+        message: "Your account was created. Check your email and verify it before signing in.",
+      });
+    }
+
     await db.insert(users).values({
       authId: String(authUser.id),
       name: authUser.name ?? name,
@@ -41,7 +59,7 @@ export async function POST(request: Request) {
     });
 
     const nextResponse = NextResponse.json({ ok: true });
-    nextResponse.cookies.set(sessionCookieName, result.token, {
+    nextResponse.cookies.set(sessionCookieName, authResult.token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",

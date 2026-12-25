@@ -3,8 +3,11 @@ import { db } from "@/db";
 import { users } from "@/db/schema";
 import { getCloudHikeSession } from "@/lib/cloudhike-auth";
 import { sessionCookieName } from "@/lib/auth-cookie";
+import { checkRateLimit, rateLimitResponse, requestRateKey } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  const limit = checkRateLimit(requestRateKey(request, "auth:social-session"), 15, 15 * 60_000);
+  if (!limit.allowed) return rateLimitResponse(limit.retryAfterSeconds);
   try {
     const { token } = await request.json();
     if (!token || typeof token !== "string") {

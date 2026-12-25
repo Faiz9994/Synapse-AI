@@ -1,680 +1,83 @@
-import React from 'react';
-import Link from 'next/link';
+import Link from "next/link";
+
+const featureCards = [
+  { kind: "writing", title: "An agent that writes and draws on your page", copy: "Ask in plain words. The agent plans a layout, then sketches notes, diagrams, and stickies.", tone: "paper" },
+  { kind: "research", title: "Research with a cloud browser", copy: "Search, read, and synthesize real sources, then bring the findings into your notebook.", tone: "lime" },
+  { kind: "voice", title: "Talk, and it takes notes", copy: "Turn a voice note into tidy handwriting, diagrams, and useful bullet points.", tone: "dark" },
+  { kind: "tools", title: "Everything a page needs", copy: "Pen and highlighter, shapes, tables, sticky notes, and more, all ready on the canvas.", tone: "paper" },
+  { kind: "backend", title: "Bring your own backend", copy: "Connect your CloudHike project and keep your notebooks on your own database.", tone: "lime" },
+];
 
 export default function Home() {
   return (
-    <div style={styles.wrapper}>
-      {/* Background glow effects */}
-      <div style={styles.glowTopLeft} />
-      <div style={styles.glowTopRight} />
-
-      {/* Navigation Header */}
-      <header style={styles.navbar}>
-        <div style={styles.navContainer}>
-          <Link href="/" style={styles.brand}>
-            <div style={styles.brandIcon}>⚡</div>
-            <span style={styles.brandText}>FastNextJS</span>
-            <span style={styles.brandVersion}>v16</span>
-          </Link>
-
-          <nav style={styles.navLinks}>
-            <a href="#features" style={styles.navLink}>Features</a>
-            <a href="#stack" style={styles.navLink}>Tech Stack</a>
-            <a href="https://nextjs.org/docs" target="_blank" rel="noopener noreferrer" style={styles.navLink}>Docs</a>
-            <a href="https://github.com/tubeguruji" target="_blank" rel="noopener noreferrer" style={styles.navLink}>GitHub</a>
-          </nav>
-
-          <div style={styles.navAuth}>
-            <Link href="/sign-in" style={styles.signInBtn}>
-              Sign In
-            </Link>
-            <Link href="/sign-up" style={styles.getStartedNavBtn}>
-              Get Started →
-            </Link>
-          </div>
-        </div>
+    <main className="landing-page lp-page">
+      <header className="lp-header">
+        <Link href="/" className="lp-brand" aria-label="SYNAPSE AI home"><span className="lp-brand-mark">✎</span><span>SYNAPSE AI</span></Link>
+        <nav className="lp-nav" aria-label="Main navigation">
+          <a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#canvas">Canvas</a><a href="#tasks">YouTube</a>
+        </nav>
+        <div className="lp-header-actions"><Link className="lp-button lp-button-dark lp-button-small" href="/dashboard">Open dashboard <span aria-hidden>→</span></Link><Link className="lp-button lp-button-outline lp-button-small" href="/sign-in">Sign in</Link></div>
       </header>
 
-      {/* Hero Section */}
-      <section style={styles.heroSection}>
-        <div style={styles.heroBadge}>
-          <span style={styles.badgePulse} />
-          <span>Production-Ready Next.js 16 SaaS Starter</span>
+      <section className="lp-hero" aria-labelledby="hero-title">
+        <div className="lp-hero-copy">
+          <span className="lp-eyebrow">✦ &nbsp; AI-POWERED DIGITAL CANVAS</span>
+          <h1 id="hero-title">The notebook that takes notes for you.</h1>
+          <p>SYNAPSE AI pairs a beautiful handwritten canvas with an assistant that sketches study notes, researches the web, and keeps your pages up to date.</p>
+          <Link className="lp-button lp-button-dark lp-hero-cta" href="/dashboard">Open your notebooks <span aria-hidden>→</span></Link>
+          <div className="lp-social-proof"><span className="lp-avatar-stack" aria-hidden><i>✦</i><i>✎</i><i>●</i></span><span>Made for curious minds</span><span className="lp-stars" aria-label="Five stars">★★★★★</span></div>
         </div>
-
-        <h1 style={styles.heroTitle}>
-          Launch Your Next SaaS{' '}
-          <span style={styles.gradientText}>10x Faster</span>
-        </h1>
-
-        <p style={styles.heroSubtitle}>
-          The ultimate boilerplate configured with type-safe databases, modular auth, payment gateways,
-          background cron schedulers, and modern UI libraries. Stop configuring — start shipping.
-        </p>
-
-        {/* CTA Buttons */}
-        <div style={styles.ctaGroup}>
-          <Link href="/sign-up" style={styles.primaryCta}>
-            <span>🚀 Get Started Free</span>
-          </Link>
-          <a href="#features" style={styles.secondaryCta}>
-            <span>Explore Architecture ↓</span>
-          </a>
-        </div>
-
-        {/* CLI Terminal Command Box */}
-        <div style={styles.terminalBox}>
-          <div style={styles.terminalHeader}>
-            <div style={styles.dotRed} />
-            <div style={styles.dotYellow} />
-            <div style={styles.dotGreen} />
-            <span style={styles.terminalTitle}>bash</span>
-          </div>
-          <div style={styles.terminalContent}>
-            <span style={styles.terminalPrompt}>$</span>
-            <span style={styles.terminalCommand}>npx create-fastnextjs-app@latest</span>
-          </div>
-        </div>
-
-        {/* Tech Stack Banner */}
-        <div id="stack" style={styles.stackBanner}>
-          <span style={styles.stackLabel}>POWERED BY MODERN TECH STACK</span>
-          <div style={styles.stackPills}>
-            <span style={styles.stackPill}>⚡ Next.js 16 (Turbopack)</span>
-            <span style={styles.stackPill}>⚛️ React 19</span>
-            <span style={styles.stackPill}>🔒 NextAuth / Clerk</span>
-            <span style={styles.stackPill}>🗄️ Drizzle / Neon / Supabase</span>
-            <span style={styles.stackPill}>💳 Stripe / Lemon Squeezy</span>
-            <span style={styles.stackPill}>⏰ Inngest Jobs</span>
-            <span style={styles.stackPill}>📧 Resend API</span>
-          </div>
+        <div className="lp-hero-art">
+          <img className="lp-hero-illustration" src="/landing/hero-art.png" alt="Illustration of an open notebook, pencil, and friendly AI robot" />
+          <span className="lp-art-spark lp-art-spark-one" aria-hidden>✦</span><span className="lp-art-spark lp-art-spark-two" aria-hidden>✳</span>
         </div>
       </section>
 
-      {/* Features Grid Section */}
-      <section id="features" style={styles.featuresSection}>
-        <div style={styles.sectionHeader}>
-          <span style={styles.sectionBadge}>CORE CAPABILITIES</span>
-          <h2 style={styles.sectionTitle}>Everything You Need To Build A Unicorn</h2>
-          <p style={styles.sectionSubtitle}>
-            Engineered with best practices, seamless developer experience, and clean modular code.
-          </p>
-        </div>
-
-        <div style={styles.featuresGrid}>
-          {/* Feature 1 */}
-          <div style={styles.featureCard}>
-            <div style={styles.featureIconBox}>🔒</div>
-            <h3 style={styles.featureTitle}>Modular Authentication</h3>
-            <p style={styles.featureDescription}>
-              Pre-configured NextAuth, Clerk, or Better Auth with light-theme SignIn/SignUp pages and Proxy edge route restriction.
-            </p>
-            <div style={styles.featureTag}>OAuth & Sessions Ready</div>
-          </div>
-
-          {/* Feature 2 */}
-          <div style={styles.featureCard}>
-            <div style={styles.featureIconBox}>🗄️</div>
-            <h3 style={styles.featureTitle}>Type-Safe Database & ORM</h3>
-            <p style={styles.featureDescription}>
-              PostgreSQL, Neon Serverless Postgres, or Supabase powered by Drizzle ORM with schema push and studio migration scripts.
-            </p>
-            <div style={styles.featureTag}>Instant Schema Sync</div>
-          </div>
-
-          {/* Feature 3 */}
-          <div style={styles.featureCard}>
-            <div style={styles.featureIconBox}>💳</div>
-            <h3 style={styles.featureTitle}>Payments & Subscriptions</h3>
-            <p style={styles.featureDescription}>
-              Stripe and Lemon Squeezy pre-wired checkout handlers, customer portal links, and secure webhook event verification.
-            </p>
-            <div style={styles.featureTag}>Revenue Ready</div>
-          </div>
-
-          {/* Feature 4 */}
-          <div style={styles.featureCard}>
-            <div style={styles.featureIconBox}>⏰</div>
-            <h3 style={styles.featureTitle}>Background Jobs & Cron</h3>
-            <p style={styles.featureDescription}>
-              Inngest background workers and cron schedules to handle AI tasks, notifications, and heavy jobs outside request lifecycles.
-            </p>
-            <div style={styles.featureTag}>Serverless Queues</div>
-          </div>
-
-          {/* Feature 5 */}
-          <div style={styles.featureCard}>
-            <div style={styles.featureIconBox}>📧</div>
-            <h3 style={styles.featureTitle}>Transactional Emails</h3>
-            <p style={styles.featureDescription}>
-              Resend and SendGrid API clients with clean endpoint wrappers for welcome emails, magic links, and billing alerts.
-            </p>
-            <div style={styles.featureTag}>High Deliverability</div>
-          </div>
-
-          {/* Feature 6 */}
-          <div style={styles.featureCard}>
-            <div style={styles.featureIconBox}>🎨</div>
-            <h3 style={styles.featureTitle}>Modern Styling & UI</h3>
-            <p style={styles.featureDescription}>
-              Tailwind CSS v4, Shadcn UI components, DaisyUI, or FlyonUI with responsive dark and light modes out of the box.
-            </p>
-            <div style={styles.featureTag}>Tailwind + Radix</div>
-          </div>
+      <section className="lp-section lp-how" id="how-it-works">
+        <div className="lp-section-heading"><span className="lp-section-label">HOW IT WORKS</span><h2>From blank page to finished notes in a minute</h2><p>No setup and no prompts to learn. Open a notebook and go.</p></div>
+        <div className="lp-steps">
+          <article className="lp-step-card lp-step-white"><span className="lp-step-number">01</span><h3>Pick a page</h3><p>Choose lined paper, Cornell notes, planners, mind maps, or a blank sheet.</p><div className="lp-template-art" aria-hidden><div className="lp-template-window"><span></span><span></span><span></span><div className="lp-template-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div className="lp-template-checks"><i></i><i></i><i></i></div><b>✎</b></div></article>
+          <article className="lp-step-card lp-step-lime"><span className="lp-step-number lp-step-number-dark">02</span><h3>Write, draw, or just ask</h3><p>Use the pen, type, speak, or tell the agent what you need. It fills the page with editable notes and sketches.</p><div className="lp-step-agent-art" aria-hidden><span className="lp-hand">✍</span><span className="lp-mini-bot">●</span><i className="lp-scribble">〰</i></div></article>
+          <article className="lp-step-card lp-step-dark"><span className="lp-step-number">03</span><h3>Save and share your notes</h3><p>Keep your notebook pages together and export the notes you want to revisit.</p><div className="lp-export-art" aria-hidden><span className="lp-file-card">PDF</span><span className="lp-file-card lp-file-image">▧</span><span className="lp-paper-plane">➤</span><span className="lp-clock-art">✦</span></div></article>
         </div>
       </section>
 
-      {/* Quick Start Step Guide */}
-      <section style={styles.stepsSection}>
-        <div style={styles.stepsCard}>
-          <h2 style={styles.stepsTitle}>Get Started in 3 Simple Steps</h2>
-          <div style={styles.stepsGrid}>
-            <div style={styles.stepItem}>
-              <div style={styles.stepNumber}>1</div>
-              <h4 style={styles.stepHeading}>Scaffold Stack</h4>
-              <p style={styles.stepText}>Run the CLI and select your database, auth, UI library, and payment gateway.</p>
+      <section className="lp-section lp-features" id="features">
+        <div className="lp-section-heading"><span className="lp-section-label">FEATURES</span><h2>Pen and paper, with a brilliant assistant</h2><p>Everything you love about a paper notebook, plus an agent that writes, draws, searches, and plans alongside you.</p></div>
+        <div className="lp-feature-grid">
+          {featureCards.map((feature) => <article className={`lp-feature-card lp-tone-${feature.tone}`} key={feature.kind}>
+            <div className="lp-feature-copy"><h3>{feature.title}</h3><p>{feature.copy}</p></div>
+            <div className={`lp-feature-art lp-art-${feature.kind}`} aria-hidden>
+              {feature.kind === "writing" && <><div className="lp-mini-flow-title">The Water Cycle</div><div className="lp-water-flow"><span>☀</span><i>→</i><span>☁</span><i>↓</i><span>≈</span></div><div className="lp-water-labels">Evaporation&nbsp; · &nbsp;Rain&nbsp; · &nbsp;Collection</div></>}
+              {feature.kind === "research" && <div className="lp-browser-card"><div className="lp-browser-dots"><i></i><i></i><i></i></div><div className="lp-search-line">⌕ &nbsp; Search sources</div><span>✓ &nbsp; Search studies</span><span>✓ &nbsp; Read top sources</span><span>✓ &nbsp; Write findings</span></div>}
+              {feature.kind === "voice" && <><div className="lp-waveform">{Array.from({ length: 19 }, (_, index) => <i key={index} style={{ height: `${18 + ((index * 17) % 44)}px` }} />)}</div><span className="lp-mic">●</span><span className="lp-voice-note">“Explain the cell structure”</span></>}
+              {feature.kind === "tools" && <div className="lp-tool-board"><span>✎ Ink &amp; pen</span><span>▧ Sticky notes</span><span>▦ Shapes &amp; tables</span><span>&lt;/&gt; Code blocks</span></div>}
+              {feature.kind === "backend" && <><div className="lp-database"><i></i><i></i><i></i></div><span className="lp-plug">⌁</span><span className="lp-connected">✓ Connected</span></>}
             </div>
-            <div style={styles.stepItem}>
-              <div style={styles.stepNumber}>2</div>
-              <h4 style={styles.stepHeading}>Configure Keys</h4>
-              <p style={styles.stepText}>Fill in your API credentials in the pre-generated <code>.env</code> file.</p>
-            </div>
-            <div style={styles.stepItem}>
-              <div style={styles.stepNumber}>3</div>
-              <h4 style={styles.stepHeading}>Ship to Production</h4>
-              <p style={styles.stepText}>Deploy seamlessly to Vercel, Railway, or AWS with standard Next.js build scripts.</p>
-            </div>
+          </article>)}
+        </div>
+      </section>
+
+      <section className="lp-section lp-canvas-section" id="canvas">
+        <div className="lp-section-heading"><span className="lp-section-label">CANVAS</span><h2>A live playground where ideas draw themselves</h2><p>Watch your agent collaborate on notebook pages. Every note and diagram stays editable.</p></div>
+        <div className="lp-canvas-preview" aria-label="Illustrated preview of a notebook canvas and agent">
+          <div className="lp-canvas-topbar"><span className="lp-window-dots"><i></i><i></i><i></i></span><strong>Biology · Photosynthesis — Page 3 of 8</strong><span className="lp-saved">Saved ✓</span></div>
+          <div className="lp-canvas-body">
+            <aside className="lp-page-list"><span>Pages</span><div className="lp-page-thumb">Introduction<i></i><i></i><i></i></div><div className="lp-page-thumb">Plant anatomy<i></i><i></i><i></i></div><div className="lp-page-thumb lp-page-selected">Photosynthesis<i></i><i></i><i></i></div><div className="lp-page-thumb">Summary<i></i><i></i><i></i></div></aside>
+            <div className="lp-paper"><h3>Photosynthesis</h3><div className="lp-photosynthesis"><span className="lp-sun">☀</span><span className="lp-light-label">Light energy</span><span className="lp-leaf">🍃</span><span className="lp-chem">6CO₂ + 6H₂O + light</span><span className="lp-chloro">Chloroplast</span><span className="lp-glucose">Glucose + O₂</span><span className="lp-recap"><b>Recap</b><br />Light + water + CO₂<br />→ sugar + oxygen</span></div><ul><li>Happens inside the chloroplasts</li><li>Needs water, carbon dioxide, and light</li><li>Releases oxygen into the air</li></ul></div>
+            <aside className="lp-agent-panel"><div className="lp-agent-heading"><span>✦</span><div><b>Notebook Agent</b><small>● Online</small></div><span>×</span></div><div className="lp-agent-prompt">Turn chapter 4 into an illustrated study page</div><div className="lp-agent-progress"><span>✓ &nbsp; Read the page and template</span><span>✓ &nbsp; Planned a 3-part layout</span><span>✓ &nbsp; Drew the flow diagram</span><span>✓ &nbsp; Added recap notes</span></div><div className="lp-agent-done">Done! Every stroke, label, and sticky is a real element you can edit.</div></aside>
           </div>
         </div>
       </section>
 
-      {/* Final CTA Banner */}
-      <section style={styles.ctaBannerSection}>
-        <div style={styles.ctaBanner}>
-          <h2 style={styles.ctaBannerTitle}>Ready to build your next big thing?</h2>
-          <p style={styles.ctaBannerText}>
-            Join thousands of developers launching faster with the FastNextJS boilerplate.
-          </p>
-          <div style={styles.ctaBannerButtons}>
-            <Link href="/sign-up" style={styles.ctaBannerBtn}>
-              Start Building Now →
-            </Link>
-          </div>
-        </div>
+      <section className="lp-section lp-tasks" id="tasks">
+        <div className="lp-section-heading"><span className="lp-section-label">YOUTUBE SUMMARIZER</span><h2>Turn a video into notes you can use</h2><p>Paste a public YouTube link to get concise takeaways, chapters, and a recap sticky for your notebook.</p></div>
+        <div className="lp-task-grid"><article className="lp-task-card"><div><h3>Paste a video link</h3><p>Use public captions from an educational video, lecture, or tutorial.</p><span>✓ &nbsp; No YouTube API key required</span></div><div className="lp-task-drawing" aria-hidden><span>▶</span><b>▤</b><i>✎</i></div></article><article className="lp-task-card lp-task-highlight"><div><h3>Get structured study notes</h3><p>Gemini creates key takeaways, timestamped chapters, and a short recap.</p><span>✓ &nbsp; Save directly to a new notebook</span></div><div className="lp-task-drawing" aria-hidden><span>02:15</span><b>☷</b><i>✦</i></div></article></div>
+        <div className="lp-testimonial"><div className="lp-person"><span>SC</span><b>Sarah Chen<small>Research Lead</small></b></div><blockquote>“I can turn a lesson video into skimmable notes and a recap, then keep everything together in my notebook.”</blockquote><div className="lp-testimonial-stars">★★★★★</div></div>
       </section>
 
-      {/* Footer */}
-      <footer style={styles.footer}>
-        <div style={styles.footerContainer}>
-          <div style={styles.footerBrand}>
-            <div style={styles.brandIcon}>⚡</div>
-            <span style={styles.brandText}>FastNextJS</span>
-          </div>
-          <p style={styles.footerCopyright}>
-            Made with <span style={{ color: '#ef4444' }}>♥</span> by{' '}
-            <a
-              href="https://www.youtube.com/@tubeguruji"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={styles.authorLink}
-            >
-              Tubeguruji
-            </a>{' '}
-            © {new Date().getFullYear()}. All rights reserved.
-          </p>
-        </div>
-      </footer>
-    </div>
+      <section className="lp-closing"><div><h2>Let’s make things happen.</h2><p>Get started with a notebook and let your ideas take shape.</p></div><div className="lp-closing-art" aria-hidden><span>✎</span><b>◉</b><i>✦</i></div><Link className="lp-button lp-button-lime" href="/dashboard">Open your notebooks <span aria-hidden>→</span></Link></section>
+      <footer className="lp-footer"><Link href="/" className="lp-brand"><span className="lp-brand-mark">✎</span><span>SYNAPSE AI</span></Link><span>© 2026 SYNAPSE AI</span></footer>
+    </main>
   );
 }
-
-const styles: Record<string, React.CSSProperties> = {
-  wrapper: {
-    minHeight: '100vh',
-    backgroundColor: '#09090b',
-    color: '#fafafa',
-    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-    position: 'relative',
-    overflowX: 'hidden',
-  },
-  glowTopLeft: {
-    position: 'absolute',
-    top: '-150px',
-    left: '-150px',
-    width: '500px',
-    height: '500px',
-    background: 'radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%)',
-    pointerEvents: 'none',
-  },
-  glowTopRight: {
-    position: 'absolute',
-    top: '-150px',
-    right: '-150px',
-    width: '500px',
-    height: '500px',
-    background: 'radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%)',
-    pointerEvents: 'none',
-  },
-  navbar: {
-    position: 'sticky',
-    top: 0,
-    zIndex: 50,
-    backdropFilter: 'blur(12px)',
-    backgroundColor: 'rgba(9, 9, 11, 0.8)',
-    borderBottom: '1px solid rgba(39, 39, 42, 0.8)',
-  },
-  navContainer: {
-    maxWidth: '1200px',
-    margin: '0 auto',
-    padding: '1rem 1.5rem',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  brand: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.6rem',
-    textDecoration: 'none',
-    color: '#fafafa',
-  },
-  brandIcon: {
-    width: '32px',
-    height: '32px',
-    borderRadius: '8px',
-    background: 'linear-gradient(135deg, #38bdf8, #818cf8)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontSize: '1rem',
-    fontWeight: 700,
-  },
-  brandText: {
-    fontSize: '1.2rem',
-    fontWeight: 800,
-    letterSpacing: '-0.02em',
-  },
-  brandVersion: {
-    fontSize: '0.7rem',
-    fontWeight: 600,
-    padding: '0.15rem 0.45rem',
-    borderRadius: '9999px',
-    backgroundColor: '#27272a',
-    color: '#38bdf8',
-    border: '1px solid #3f3f46',
-  },
-  navLinks: {
-    display: 'flex',
-    gap: '1.75rem',
-    alignItems: 'center',
-  },
-  navLink: {
-    color: '#a1a1aa',
-    textDecoration: 'none',
-    fontSize: '0.9rem',
-    fontWeight: 500,
-    transition: 'color 0.2s',
-  },
-  navAuth: {
-    display: 'flex',
-    gap: '0.75rem',
-    alignItems: 'center',
-  },
-  signInBtn: {
-    color: '#fafafa',
-    textDecoration: 'none',
-    fontSize: '0.875rem',
-    fontWeight: 500,
-    padding: '0.5rem 1rem',
-    borderRadius: '8px',
-    transition: 'background-color 0.2s',
-  },
-  getStartedNavBtn: {
-    backgroundColor: '#38bdf8',
-    color: '#09090b',
-    textDecoration: 'none',
-    fontSize: '0.875rem',
-    fontWeight: 600,
-    padding: '0.5rem 1rem',
-    borderRadius: '8px',
-    transition: 'opacity 0.2s',
-  },
-  heroSection: {
-    maxWidth: '1000px',
-    margin: '0 auto',
-    padding: '5rem 1.5rem 4rem 1.5rem',
-    textAlign: 'center',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-  },
-  heroBadge: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '0.5rem',
-    padding: '0.4rem 1rem',
-    borderRadius: '9999px',
-    backgroundColor: 'rgba(39, 39, 42, 0.6)',
-    border: '1px solid #3f3f46',
-    fontSize: '0.825rem',
-    fontWeight: 500,
-    color: '#e4e4e7',
-    marginBottom: '2rem',
-  },
-  badgePulse: {
-    width: '8px',
-    height: '8px',
-    borderRadius: '50%',
-    backgroundColor: '#38bdf8',
-    boxShadow: '0 0 8px #38bdf8',
-  },
-  heroTitle: {
-    fontSize: 'clamp(2.5rem, 5vw, 4.25rem)',
-    fontWeight: 800,
-    lineHeight: 1.15,
-    letterSpacing: '-0.035em',
-    margin: '0 0 1.5rem 0',
-  },
-  gradientText: {
-    background: 'linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%)',
-    WebkitBackgroundClip: 'text',
-    WebkitTextFillColor: 'transparent',
-  },
-  heroSubtitle: {
-    fontSize: 'clamp(1rem, 2vw, 1.25rem)',
-    color: '#a1a1aa',
-    lineHeight: 1.6,
-    maxWidth: '720px',
-    margin: '0 0 2.5rem 0',
-  },
-  ctaGroup: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '1rem',
-    justifyContent: 'center',
-    marginBottom: '3.5rem',
-  },
-  primaryCta: {
-    padding: '0.85rem 2rem',
-    borderRadius: '10px',
-    background: 'linear-gradient(135deg, #38bdf8, #60a5fa)',
-    color: '#09090b',
-    fontWeight: 700,
-    fontSize: '1rem',
-    textDecoration: 'none',
-    boxShadow: '0 10px 25px -5px rgba(56, 189, 248, 0.4)',
-    transition: 'transform 0.2s, box-shadow 0.2s',
-  },
-  secondaryCta: {
-    padding: '0.85rem 2rem',
-    borderRadius: '10px',
-    backgroundColor: 'rgba(24, 24, 27, 0.8)',
-    border: '1px solid #3f3f46',
-    color: '#fafafa',
-    fontWeight: 600,
-    fontSize: '1rem',
-    textDecoration: 'none',
-    transition: 'background-color 0.2s, border-color 0.2s',
-  },
-  terminalBox: {
-    width: '100%',
-    maxWidth: '480px',
-    backgroundColor: '#18181b',
-    border: '1px solid #27272a',
-    borderRadius: '12px',
-    overflow: 'hidden',
-    boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5)',
-    marginBottom: '4rem',
-  },
-  terminalHeader: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '6px',
-    padding: '0.6rem 1rem',
-    backgroundColor: '#121214',
-    borderBottom: '1px solid #27272a',
-  },
-  dotRed: { width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#ef4444' },
-  dotYellow: { width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#eab308' },
-  dotGreen: { width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#22c55e' },
-  terminalTitle: { marginLeft: 'auto', fontSize: '0.75rem', color: '#71717a' },
-  terminalContent: {
-    padding: '1rem 1.25rem',
-    fontFamily: 'monospace',
-    fontSize: '0.925rem',
-    display: 'flex',
-    gap: '0.75rem',
-    alignItems: 'center',
-    textAlign: 'left',
-  },
-  terminalPrompt: { color: '#38bdf8', fontWeight: 700 },
-  terminalCommand: { color: '#e4e4e7' },
-  stackBanner: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '1rem',
-    width: '100%',
-  },
-  stackLabel: {
-    fontSize: '0.75rem',
-    fontWeight: 700,
-    letterSpacing: '0.1em',
-    color: '#71717a',
-  },
-  stackPills: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '0.6rem',
-    justifyContent: 'center',
-  },
-  stackPill: {
-    fontSize: '0.8rem',
-    fontWeight: 500,
-    color: '#a1a1aa',
-    backgroundColor: 'rgba(24, 24, 27, 0.7)',
-    border: '1px solid #27272a',
-    padding: '0.4rem 0.85rem',
-    borderRadius: '9999px',
-  },
-  featuresSection: {
-    maxWidth: '1200px',
-    margin: '0 auto',
-    padding: '5rem 1.5rem',
-  },
-  sectionHeader: {
-    textAlign: 'center',
-    maxWidth: '700px',
-    margin: '0 auto 3.5rem auto',
-  },
-  sectionBadge: {
-    fontSize: '0.75rem',
-    fontWeight: 700,
-    letterSpacing: '0.1em',
-    color: '#38bdf8',
-    marginBottom: '0.5rem',
-    display: 'block',
-  },
-  sectionTitle: {
-    fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)',
-    fontWeight: 800,
-    letterSpacing: '-0.025em',
-    margin: '0 0 1rem 0',
-  },
-  sectionSubtitle: {
-    fontSize: '1rem',
-    color: '#a1a1aa',
-    lineHeight: 1.6,
-    margin: 0,
-  },
-  featuresGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-    gap: '1.5rem',
-  },
-  featureCard: {
-    backgroundColor: '#18181b',
-    border: '1px solid #27272a',
-    borderRadius: '16px',
-    padding: '2rem',
-    display: 'flex',
-    flexDirection: 'column',
-    position: 'relative',
-    transition: 'border-color 0.2s, transform 0.2s',
-  },
-  featureIconBox: {
-    width: '48px',
-    height: '48px',
-    borderRadius: '12px',
-    backgroundColor: '#27272a',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontSize: '1.5rem',
-    marginBottom: '1.25rem',
-  },
-  featureTitle: {
-    fontSize: '1.25rem',
-    fontWeight: 700,
-    margin: '0 0 0.75rem 0',
-    color: '#fafafa',
-  },
-  featureDescription: {
-    fontSize: '0.9rem',
-    color: '#a1a1aa',
-    lineHeight: 1.6,
-    margin: '0 0 1.5rem 0',
-  },
-  featureTag: {
-    marginTop: 'auto',
-    fontSize: '0.75rem',
-    fontWeight: 600,
-    color: '#38bdf8',
-    backgroundColor: 'rgba(56, 189, 248, 0.08)',
-    border: '1px solid rgba(56, 189, 248, 0.2)',
-    padding: '0.25rem 0.6rem',
-    borderRadius: '6px',
-    alignSelf: 'flex-start',
-  },
-  stepsSection: {
-    maxWidth: '1200px',
-    margin: '0 auto',
-    padding: '2rem 1.5rem 5rem 1.5rem',
-  },
-  stepsCard: {
-    backgroundColor: '#121215',
-    border: '1px solid #27272a',
-    borderRadius: '20px',
-    padding: '3rem 2rem',
-    textAlign: 'center',
-  },
-  stepsTitle: {
-    fontSize: '1.75rem',
-    fontWeight: 800,
-    marginBottom: '2.5rem',
-  },
-  stepsGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-    gap: '2rem',
-    textAlign: 'left',
-  },
-  stepItem: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '0.5rem',
-  },
-  stepNumber: {
-    width: '36px',
-    height: '36px',
-    borderRadius: '50%',
-    backgroundColor: '#38bdf8',
-    color: '#09090b',
-    fontWeight: 800,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontSize: '1.1rem',
-    marginBottom: '0.5rem',
-  },
-  stepHeading: {
-    fontSize: '1.15rem',
-    fontWeight: 700,
-    margin: 0,
-    color: '#fafafa',
-  },
-  stepText: {
-    fontSize: '0.875rem',
-    color: '#a1a1aa',
-    lineHeight: 1.5,
-    margin: 0,
-  },
-  ctaBannerSection: {
-    maxWidth: '1000px',
-    margin: '0 auto',
-    padding: '0 1.5rem 5rem 1.5rem',
-  },
-  ctaBanner: {
-    background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%)',
-    border: '1px solid rgba(56, 189, 248, 0.3)',
-    borderRadius: '20px',
-    padding: '3.5rem 2rem',
-    textAlign: 'center',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '1rem',
-  },
-  ctaBannerTitle: {
-    fontSize: 'clamp(1.75rem, 3vw, 2.25rem)',
-    fontWeight: 800,
-    margin: 0,
-  },
-  ctaBannerText: {
-    fontSize: '1rem',
-    color: '#a1a1aa',
-    maxWidth: '550px',
-    margin: 0,
-  },
-  ctaBannerButtons: {
-    marginTop: '1rem',
-  },
-  ctaBannerBtn: {
-    backgroundColor: '#38bdf8',
-    color: '#09090b',
-    fontWeight: 700,
-    fontSize: '1rem',
-    padding: '0.85rem 2rem',
-    borderRadius: '10px',
-    textDecoration: 'none',
-    boxShadow: '0 10px 20px -5px rgba(56, 189, 248, 0.4)',
-  },
-  footer: {
-    borderTop: '1px solid #27272a',
-    backgroundColor: '#09090b',
-    padding: '2.5rem 1.5rem',
-  },
-  footerContainer: {
-    maxWidth: '1200px',
-    margin: '0 auto',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '1rem',
-    textAlign: 'center',
-  },
-  footerBrand: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.5rem',
-  },
-  footerCopyright: {
-    fontSize: '0.875rem',
-    color: '#71717a',
-    margin: 0,
-  },
-  authorLink: {
-    color: '#a1a1aa',
-    textDecoration: 'underline',
-  },
-};

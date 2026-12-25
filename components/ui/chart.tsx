@@ -81,8 +81,11 @@ function ChartContainer({
 }
 
 const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
+  const safeId = /^[a-zA-Z0-9_-]{1,120}$/.test(id) ? id : "chart"
+  const safeColor = (value: string | undefined) => Boolean(value && /^(#[\da-f]{3,8}|[a-z]{1,24}|(?:rgb|hsl)a?\([\d.%\s,+/-]+\)|var\(--[a-zA-Z0-9_-]+\))$/i.test(value.trim()))
   const colorConfig = Object.entries(config).filter(
-    ([, config]) => config.theme ?? config.color
+    ([key, item]) => /^[a-zA-Z0-9_-]{1,80}$/.test(key) &&
+      (safeColor(item.color) || Object.values(item.theme ?? {}).some(safeColor))
   )
 
   if (!colorConfig.length) {
@@ -95,13 +98,13 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+${prefix} [data-chart="${safeId}"] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ??
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+    return safeColor(color) ? `  --color-${key}: ${color};` : null
   })
   .join("\n")}
 }

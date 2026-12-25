@@ -25,5 +25,12 @@ export default async function DashboardPage() {
     template: notebook.template,
     coverUrl: notebook.coverKey ? await downloadUrl(notebook.coverKey).catch(() => null) : notebook.coverUrl,
   })));
-  return <NotebookShelf name={name} email={String(user.email ?? "")} notebooks={shelfNotebooks} />;
+
+  return (
+    <NotebookShelf
+      name={name}
+      email={String(user.email ?? "")}
+      notebooks={shelfNotebooks}
+    />
+  );
 }

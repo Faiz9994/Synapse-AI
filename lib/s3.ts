@@ -15,11 +15,12 @@ export const s3 = new S3Client({
 
 export const storageBucket = process.env.S3_BUCKET!;
 
-export function uploadUrl(key: string, contentType: string) {
+export function uploadUrl(key: string, contentType: string, contentLength?: number) {
   return getSignedUrl(s3, new PutObjectCommand({
     Bucket: storageBucket,
     Key: key,
     ContentType: contentType,
+    ...(contentLength ? { ContentLength: contentLength } : {}),
   }), { expiresIn: 3600 });
 }
 

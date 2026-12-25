@@ -3,8 +3,11 @@ import { db } from "@/db";
 import { users } from "@/db/schema";
 import { authHeaders, authUrl } from "@/lib/cloudhike-auth";
 import { sessionCookieName } from "@/lib/auth-cookie";
+import { checkRateLimit, rateLimitResponse, requestRateKey } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  const limit = checkRateLimit(requestRateKey(request, "auth:sign-in"), 8, 15 * 60_000);
+  if (!limit.allowed) return rateLimitResponse(limit.retryAfterSeconds);
   try {
     const body = await request.json();
     const email = String(body.email ?? "").trim().toLowerCase();
@@ -23,7 +26,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: result.message ?? "Sign-in failed." }, { status: response.status });
     }
 
-    const authUser = result.user;
+    const authResult = result.data ?? result;
+    const authUser = authResult.user;
+    if (!authUser?.id || !authUser?.email || !authResult.token) {
+      return NextResponse.json({ message: "Sign-in did not return a valid session. Check your email and password, and verify your email if required." }, { status: 401 });
+    }
     await db.insert(users).values({
       authId: String(authUser.id),
       name: authUser.name ?? null,
@@ -34,7 +41,7 @@ export async function POST(request: Request) {
     });
 
     const nextResponse = NextResponse.json({ ok: true });
-    nextResponse.cookies.set(sessionCookieName, result.token, {
+    nextResponse.cookies.set(sessionCookieName, authResult.token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
