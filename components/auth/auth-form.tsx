@@ -10,10 +10,9 @@ import { Label } from "@/components/ui/label";
 type AuthFormProps = {
   mode: "sign-in" | "sign-up";
   authUrl: string;
-  appUrl: string;
 };
 
-export function AuthForm({ mode, authUrl, appUrl }: AuthFormProps) {
+export function AuthForm({ mode, authUrl }: AuthFormProps) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -63,7 +62,7 @@ export function AuthForm({ mode, authUrl, appUrl }: AuthFormProps) {
   }
 
   function googleSignIn() {
-    const destination = `${appUrl.replace(/\/$/, "")}/auth/social-callback`;
+    const destination = `${window.location.origin}/auth/social-callback`;
     window.location.href = `${authUrl}/social/google?to=${encodeURIComponent(destination)}`;
   }
 

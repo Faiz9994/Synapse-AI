@@ -13,11 +13,7 @@ export async function POST(request: Request) {
       headers: { ...authHeaders(false), authorization: `Bearer ${token}` },
     }).catch(() => undefined);
   }
-  const response = NextResponse.redirect(new URL("/sign-in", requestUrl()));
+  const response = NextResponse.redirect(new URL("/sign-in", request.url));
   response.cookies.set(sessionCookieName, "", { path: "/", maxAge: 0 });
   return response;
-}
-
-function requestUrl() {
-  return process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 }
